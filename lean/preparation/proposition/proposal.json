@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite abstract simplicial complex \\(K\\) with exactly 23 vertices",
+      "id": "complex-and-cardinality",
+      "lean_fragment": "abbrev TrureturingFourfoldCup23Vertex := Fin 23\nabbrev TrureturingFourfoldCup23Simplex4 := Fin 5 → TrureturingFourfoldCup23Vertex\nabbrev TrureturingFourfoldCup23Simplex3 := Fin 4 → TrureturingFourfoldCup23Vertex\n\n/-- A finite abstract simplicial complex with vertex set `Fin 23`. -/\nstructure TrureturingFourfoldCup23Complex where\n  faces : Set (Finset TrureturingFourfoldCup23Vertex)\n  downwardClosed : ∀ face larger : Finset TrureturingFourfoldCup23Vertex,\n    face ⊆ larger → larger ∈ faces → face ∈ faces\n  allVertices : ∀ v : TrureturingFourfoldCup23Vertex, ({v} : Finset TrureturingFourfoldCup23Vertex) ∈ faces",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count vertices by singleton faces.",
+      "id": "actual-vertices",
+      "lean_fragment": "allVertices : ∀ v : TrureturingFourfoldCup23Vertex, ({v} : Finset TrureturingFourfoldCup23Vertex) ∈ faces",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "classes \\(a_1,a_2,a_3,a_4\\in H^1(K;\\mathbb{Q})\\)",
+      "id": "rational-degree-one-classes",
+      "lean_fragment": "def TrureturingFourfoldCup23IsCocycle (K : TrureturingFourfoldCup23Complex)\n    (edge : TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ) : Prop :=\n  ∀ u v w : TrureturingFourfoldCup23Vertex, u < v → v < w →\n    ({u, v, w} : Finset TrureturingFourfoldCup23Vertex) ∈ K.faces →\n    edge v w - edge u w + edge u v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use rational simplicial cohomology with the ordinary cup product.",
+      "id": "ordinary-cup-product",
+      "lean_fragment": "def trureturingFourfoldCup23CupOnSimplex\n    (edge : Fin 4 → TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ)\n    (s : TrureturingFourfoldCup23Simplex4) : ℚ :=\n  edge 0 (s 0) (s 1) * edge 1 (s 1) (s 2) * edge 2 (s 2) (s 3) * edge 3 (s 3) (s 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite abstract simplicial complex \\(K\\) with exactly 23 vertices and classes \\(a_1,a_2,a_3,a_4\\in H^1(K;\\mathbb{Q})\\) such that \\(a_1\\smile a_2\\smile a_3\\smile a_4\\ne 0\\) in \\(H^4(K;\\mathbb{Q})\\)?",
+      "id": "nonzero-degree-four-class",
+      "lean_fragment": "noncomputable def trureturingFourfoldCup23BoundaryCoefficient\n    (simplices : Finset TrureturingFourfoldCup23Simplex4)\n    (coefficient : TrureturingFourfoldCup23Simplex4 → ℚ)\n    (face : TrureturingFourfoldCup23Simplex3) : ℚ := by\n  classical\n  exact ∑ s ∈ simplices, ∑ i : Fin 5,\n    if (fun j : Fin 4 => s (i.succAbove j)) = face then\n      ((-1 : ℚ) ^ i.val) * coefficient s\n    else 0\n\n/-- The ordered Alexander–Whitney product evaluated on one oriented 4-simplex. -/\ndef trureturingFourfoldCup23CupOnSimplex\n    (edge : Fin 4 → TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ)\n    (s : TrureturingFourfoldCup23Simplex4) : ℚ :=\n  edge 0 (s 0) (s 1) * edge 1 (s 1) (s 2) * edge 2 (s 2) (s 3) * edge 3 (s 3) (s 4)\n\n/-- The existence question. Over `ℚ` a cup class is nonzero exactly when it\nevaluates nontrivially on some cycle. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (K : TrureturingFourfoldCup23Complex)\n    (edge : Fin 4 → TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ)\n    (simplices : Finset TrureturingFourfoldCup23Simplex4)\n    (coefficient : TrureturingFourfoldCup23Simplex4 → ℚ),\n    (∀ i : Fin 4, TrureturingFourfoldCup23IsCocycle K (edge i)) ∧\n    (∀ s ∈ simplices, StrictMono s ∧ Finset.univ.image s ∈ K.faces) ∧\n    (∀ face : TrureturingFourfoldCup23Simplex3,\n      trureturingFourfoldCup23BoundaryCoefficient simplices coefficient face = 0) ∧\n    (∑ s ∈ simplices, coefficient s * trureturingFourfoldCup23CupOnSimplex edge s) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Allow finite abstract complexes of any dimension subject to the stated conditions.",
+      "id": "unrestricted-dimension",
+      "lean_fragment": "structure TrureturingFourfoldCup23Complex where\n  faces : Set (Finset TrureturingFourfoldCup23Vertex)\n  downwardClosed : ∀ face larger : Finset TrureturingFourfoldCup23Vertex,\n    face ⊆ larger → larger ∈ faces → face ∈ faces\n  allVertices : ∀ v : TrureturingFourfoldCup23Vertex, ({v} : Finset TrureturingFourfoldCup23Vertex) ∈ faces",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad311ee6b854e7571f2da591d4d1fe154913ef97",
+  "reading": {
+    "en": {
+      "contribution": "A proof of existence determines the minimum vertex count to be 23. A proof of nonexistence strengthens the recorded lower bound to 24. The frozen proposition represents the existence direction through four rational cocycles and their cup evaluation on a rational 4-cycle.",
+      "credit": "Trureturing contributors formulate the open endpoint and record the 23-vertex lower bound and further partial exclusions in the fixed 2026 archive. Kühnel and Lassmann supply the torus triangulation cited in Lee, Lim and Nevo, arXiv:2611.15358v1, Section 4, reference [15].",
+      "motivation": "The recorded 23-vertex lower bound for a nonzero rational product of four degree-one classes leaves an exact endpoint in the general finite simplicial complex problem. The 31-vertex triangulation of the four-torus provides an upper bound.",
+      "statement": "Does there exist a finite abstract simplicial complex \\(K\\) with exactly 23 vertices and classes \\(a_1,a_2,a_3,a_4\\in H^1(K;\\mathbb{Q})\\) such that \\(a_1\\smile a_2\\smile a_3\\smile a_4\\ne 0\\) in \\(H^4(K;\\mathbb{Q})\\)?\n\nWrite \\(m(4)\\) for the minimum vertex count of a finite abstract simplicial complex with such a product. The known lower bound is \\(m(4)\\ge 23\\). A construction at 23 vertices would give \\(m(4)=23\\), and a proof of nonexistence would give \\(m(4)\\ge 24\\).",
+      "title": "Existence of a 23-vertex simplicial complex with a nonzero rational fourfold cup product of degree-one classes"
+    },
+    "zh": {
+      "contribution": "肯定解答将最少顶点数确定为 23，否定解答将已知下界提高至 24。冻结 Lean 命题通过四个有理边余循环及其杯积在有理四循环上的非零配对表达存在性。",
+      "credit": "Trureturing contributors 的固定 2026 档案提出本端点并记载 23 顶点下界和后续部分分支的排除。31 顶点四维环面构造归功于 Kühnel 与 Lassmann，见 Lee、Lim、Nevo 论文 arXiv:2611.15358v1 第 4 节参考文献 [15]。",
+      "motivation": "有理一次上同调类的非零四重杯积已有 23 顶点下界，恰好 23 顶点是否可达仍是一般有限抽象单纯复形的独立端点问题。31 顶点四维环面的三角剖分给出上界。",
+      "statement": "是否存在恰有 23 个顶点的有限抽象单纯复形 \\(K\\)，以及四个类 \\(a_1,a_2,a_3,a_4\\in H^1(K;\\mathbb{Q})\\)，使得 \\(a_1\\smile a_2\\smile a_3\\smile a_4\\ne 0\\) 于 \\(H^4(K;\\mathbb{Q})\\)？\n\n记 \\(m(4)\\) 为具有这类杯积的有限抽象单纯复形的最少顶点数。已知 \\(m(4)\\ge 23\\)。若能构造 23 顶点的实例，则 \\(m(4)=23\\)。若能证明该实例不存在，则 \\(m(4)\\ge 24\\)。",
+      "title": "23 顶点复形上的非零有理四重一次杯积的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-182247-674C-TrureturingFourfoldCup23",
+  "review_scope": {
+    "boundary_cases": "The empty face follows from downward closure, isolated vertices are counted, complexes with no 4-simplex cannot satisfy the nonzero pairing, and higher-dimensional complexes remain covered by the cochain cocycle identity and annihilation of boundaries.",
+    "correspondence": {
+      "conclusion": "The cup cochain has nonzero evaluation on the exhibited 4-cycle. Over the rational field this is equivalent to its nonzero degree-four cohomology class.",
+      "correspondence": "A cocycle vanishing on ker ∂4 induces a functional on im ∂4 that extends to the entire rational C3, hence is a coboundary. A coboundary vanishes on every cycle. Relabelling vertices and taking cocycle representatives connects the source and Lean existence proposition in both directions.",
+      "definitions": "Fin 23 labels the vertex set, a downward-closed family of finite subsets gives simplices, increasing edge assignments give rational simplicial cochains, and the ordered Alexander–Whitney product gives the ordinary cup product.",
+      "hypotheses": "All singleton faces occur, all four edge cochains are closed on actual triangles, the supported increasing 4-simplices belong to the complex, and their rational chain has zero boundary.",
+      "reviewer": "site-review-3DEiPNWtzgrJ_RWF8i23KHfxP1TbaxBl5NDorGOk7cU",
+      "scope": "The existence question permits all dimensions and disconnected finite abstract complexes. The known lower bound of 23 and construction of 31 vertices provide context. The full torus ring conjecture and triangulation minimality have separate scopes.",
+      "source_statement": "The exact question is the existence of a finite abstract simplicial complex on exactly 23 actual vertices supporting a nonzero cup product of four rational degree-one cohomology classes. The fixed Trureturing archive states the detector problem at lines 67–69 and 92."
+    },
+    "dependencies": "The mathematical correspondence uses rational simplicial chain/cochain duality and the ordered Alexander–Whitney formula. The supplied frozen Lean imports Mathlib and defines data explicitly. Service-side elaboration and admission remain pending. The archive records partial exclusions and the lower bound but does not provide a complete formal endpoint answer.",
+    "domains": "The actual vertex count is exactly 23, the four cochains are indexed by Fin 4, their coefficients lie in ℚ, and finite ordered simplices encode the usual oriented simplicial chain groups. The face set is finite because its ambient powerset is finite.",
+    "nonvacuity": "All vertex and triangle conditions can hold without a detecting product, so the final nonzero pairing is essential. Both product and boundary tests are required for a genuine cohomology witness.",
+    "preparer": "site-publication-ad311ee6b854e7571f2da591d4d1fe154913ef97",
+    "reviewer": "site-review-3DEiPNWtzgrJ_RWF8i23KHfxP1TbaxBl5NDorGOk7cU",
+    "source_sha256": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34",
+    "target_digest": "a10d90b3a4132206d69a309fb78fb610fac994f00be6d89cf603e72fa34694a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Trureturing contributors"
+    ],
+    "locator": "Trureturing, fixed revision 5f1bb01d92f79c036c93b564d2a7931573620ef4, Library/HomologicalAlgebra/trureturing2026fourfoldcupbound.md, lines 67–69.",
+    "path": "README.md",
+    "prior_credit": "Trureturing contributors establish the lower bound of 23 vertices and give branch exclusions at 23 vertices. The Kühnel–Lassmann triangulation of the 4-torus supplies a detector on 31 vertices.",
+    "revision": "ad311ee6b854e7571f2da591d4d1fe154913ef97",
+    "sha256": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34"
+  },
+  "source_digest": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34",
+  "sources": {
+    "README.md": {
+      "sha256": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev TrureturingFourfoldCup23Vertex := Fin 23\nabbrev TrureturingFourfoldCup23Simplex4 := Fin 5 → TrureturingFourfoldCup23Vertex\nabbrev TrureturingFourfoldCup23Simplex3 := Fin 4 → TrureturingFourfoldCup23Vertex\n\n/-- A finite abstract simplicial complex with vertex set `Fin 23`. -/\nstructure TrureturingFourfoldCup23Complex where\n  faces : Set (Finset TrureturingFourfoldCup23Vertex)\n  downwardClosed : ∀ face larger : Finset TrureturingFourfoldCup23Vertex,\n    face ⊆ larger → larger ∈ faces → face ∈ faces\n  allVertices : ∀ v : TrureturingFourfoldCup23Vertex, ({v} : Finset TrureturingFourfoldCup23Vertex) ∈ faces\n\n/-- A rational edge assignment is closed when its coboundary vanishes on each triangle. -/\ndef TrureturingFourfoldCup23IsCocycle (K : TrureturingFourfoldCup23Complex)\n    (edge : TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ) : Prop :=\n  ∀ u v w : TrureturingFourfoldCup23Vertex, u < v → v < w →\n    ({u, v, w} : Finset TrureturingFourfoldCup23Vertex) ∈ K.faces →\n    edge v w - edge u w + edge u v = 0\n\n/-- The coefficient of an oriented tetrahedron in the boundary of a rational 4-chain. -/\nnoncomputable def trureturingFourfoldCup23BoundaryCoefficient\n    (simplices : Finset TrureturingFourfoldCup23Simplex4)\n    (coefficient : TrureturingFourfoldCup23Simplex4 → ℚ)\n    (face : TrureturingFourfoldCup23Simplex3) : ℚ := by\n  classical\n  exact ∑ s ∈ simplices, ∑ i : Fin 5,\n    if (fun j : Fin 4 => s (i.succAbove j)) = face then\n      ((-1 : ℚ) ^ i.val) * coefficient s\n    else 0\n\n/-- The ordered Alexander–Whitney product evaluated on one oriented 4-simplex. -/\ndef trureturingFourfoldCup23CupOnSimplex\n    (edge : Fin 4 → TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ)\n    (s : TrureturingFourfoldCup23Simplex4) : ℚ :=\n  edge 0 (s 0) (s 1) * edge 1 (s 1) (s 2) * edge 2 (s 2) (s 3) * edge 3 (s 3) (s 4)\n\n/-- The existence question. Over `ℚ` a cup class is nonzero exactly when it\nevaluates nontrivially on some cycle. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (K : TrureturingFourfoldCup23Complex)\n    (edge : Fin 4 → TrureturingFourfoldCup23Vertex → TrureturingFourfoldCup23Vertex → ℚ)\n    (simplices : Finset TrureturingFourfoldCup23Simplex4)\n    (coefficient : TrureturingFourfoldCup23Simplex4 → ℚ),\n    (∀ i : Fin 4, TrureturingFourfoldCup23IsCocycle K (edge i)) ∧\n    (∀ s ∈ simplices, StrictMono s ∧ Finset.univ.image s ∈ K.faces) ∧\n    (∀ face : TrureturingFourfoldCup23Simplex3,\n      trureturingFourfoldCup23BoundaryCoefficient simplices coefficient face = 0) ∧\n    (∑ s ∈ simplices, coefficient s * trureturingFourfoldCup23CupOnSimplex edge s) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "a10d90b3a4132206d69a309fb78fb610fac994f00be6d89cf603e72fa34694a4"
+  },
+  "target_id": "proposition"
+}
