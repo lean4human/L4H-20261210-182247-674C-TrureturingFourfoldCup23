@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-182247-674C-TrureturingFourfoldCup23",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite abstract simplicial complex \\(K\\) with exactly 23 vertices and classes \\(a_1,a_2,a_3,a_4\\in H^1(K;\\mathbb{Q})\\) such that \\(a_1\\smile a_2\\smile a_3\\smile a_4\\ne 0\\) in \\(H^4(K;\\mathbb{Q})\\)?\n\nWrite \\(m(4)\\) for the minimum vertex count of a finite abstract simplicial complex with such a product. The known lower bound is \\(m(4)\\ge 23\\). A construction at 23 vertices would give \\(m(4)=23\\), and a proof of nonexistence would give \\(m(4)\\ge 24\\).",
+          "title": "Existence of a 23-vertex simplicial complex with a nonzero rational fourfold cup product of degree-one classes",
+          "value": "The answer determines whether the known 23-vertex lower bound for a rational fourfold cup product of degree-one classes is attained."
+        },
+        "zh": {
+          "statement": "是否存在恰有 23 个顶点的有限抽象单纯复形 \\(K\\)，以及四个类 \\(a_1,a_2,a_3,a_4\\in H^1(K;\\mathbb{Q})\\)，使得 \\(a_1\\smile a_2\\smile a_3\\smile a_4\\ne 0\\) 于 \\(H^4(K;\\mathbb{Q})\\)？\n\n记 \\(m(4)\\) 为具有这类杯积的有限抽象单纯复形的最少顶点数。已知 \\(m(4)\\ge 23\\)。若能构造 23 顶点的实例，则 \\(m(4)=23\\)。若能证明该实例不存在，则 \\(m(4)\\ge 24\\)。",
+          "title": "23 顶点复形上的非零有理四重一次杯积的存在性",
+          "value": "解答将确定四个有理一次类的非零杯积能否达到已知的 23 顶点下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Trureturing contributors"
+        ],
+        "locator": "Trureturing, fixed revision 5f1bb01d92f79c036c93b564d2a7931573620ef4, Library/HomologicalAlgebra/trureturing2026fourfoldcupbound.md, lines 67–69.",
+        "path": "README.md",
+        "prior_credit": "Trureturing contributors establish the lower bound of 23 vertices and give branch exclusions at 23 vertices. The Kühnel–Lassmann triangulation of the 4-torus supplies a detector on 31 vertices.",
+        "revision": "ad311ee6b854e7571f2da591d4d1fe154913ef97",
+        "sha256": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34"
+      },
+      "state": "preparing",
+      "target_digest": "a10d90b3a4132206d69a309fb78fb610fac994f00be6d89cf603e72fa34694a4"
+    }
+  }
 }
