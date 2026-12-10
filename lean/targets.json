@@ -24,6 +24,30 @@
           "value": "解答将确定四个有理一次类的非零杯积能否达到已知的 23 顶点下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty face follows from downward closure, isolated vertices are counted, complexes with no 4-simplex cannot satisfy the nonzero pairing, and higher-dimensional complexes remain covered by the cochain cocycle identity and annihilation of boundaries.",
+        "correspondence": {
+          "conclusion": "The cup cochain has nonzero evaluation on the exhibited 4-cycle. Over the rational field this is equivalent to its nonzero degree-four cohomology class.",
+          "correspondence": "A cocycle vanishing on ker ∂4 induces a functional on im ∂4 that extends to the entire rational C3, hence is a coboundary. A coboundary vanishes on every cycle. Relabelling vertices and taking cocycle representatives connects the source and Lean existence proposition in both directions.",
+          "definitions": "Fin 23 labels the vertex set, a downward-closed family of finite subsets gives simplices, increasing edge assignments give rational simplicial cochains, and the ordered Alexander–Whitney product gives the ordinary cup product.",
+          "hypotheses": "All singleton faces occur, all four edge cochains are closed on actual triangles, the supported increasing 4-simplices belong to the complex, and their rational chain has zero boundary.",
+          "reviewer": "site-review-3DEiPNWtzgrJ_RWF8i23KHfxP1TbaxBl5NDorGOk7cU",
+          "scope": "The existence question permits all dimensions and disconnected finite abstract complexes. The known lower bound of 23 and construction of 31 vertices provide context. The full torus ring conjecture and triangulation minimality have separate scopes.",
+          "source_statement": "The exact question is the existence of a finite abstract simplicial complex on exactly 23 actual vertices supporting a nonzero cup product of four rational degree-one cohomology classes. The fixed Trureturing archive states the detector problem at lines 67–69 and 92."
+        },
+        "dependencies": "The mathematical correspondence uses rational simplicial chain/cochain duality and the ordered Alexander–Whitney formula. The supplied frozen Lean imports Mathlib and defines data explicitly. Service-side elaboration and admission remain pending. The archive records partial exclusions and the lower bound but does not provide a complete formal endpoint answer.",
+        "domains": "The actual vertex count is exactly 23, the four cochains are indexed by Fin 4, their coefficients lie in ℚ, and finite ordered simplices encode the usual oriented simplicial chain groups. The face set is finite because its ambient powerset is finite.",
+        "evidence": {
+          "audit_sha256": "0b286519e0128b14c43901fef5e401b30d6ba7cb7de8725c51749882d921abb8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55ad7a488aca2fe71bbd8e90158512c6e7825c5f8a05f7a16d700df5fef0c654"
+        },
+        "nonvacuity": "All vertex and triangle conditions can hold without a detecting product, so the final nonzero pairing is essential. Both product and boundary tests are required for a genuine cohomology witness.",
+        "preparer": "site-publication-ad311ee6b854e7571f2da591d4d1fe154913ef97",
+        "reviewer": "site-review-3DEiPNWtzgrJ_RWF8i23KHfxP1TbaxBl5NDorGOk7cU",
+        "source_sha256": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34",
+        "target_digest": "a10d90b3a4132206d69a309fb78fb610fac994f00be6d89cf603e72fa34694a4"
+      },
       "source": {
         "authors": [
           "Trureturing contributors"
@@ -34,7 +58,7 @@
         "revision": "ad311ee6b854e7571f2da591d4d1fe154913ef97",
         "sha256": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a10d90b3a4132206d69a309fb78fb610fac994f00be6d89cf603e72fa34694a4"
     }
   }
