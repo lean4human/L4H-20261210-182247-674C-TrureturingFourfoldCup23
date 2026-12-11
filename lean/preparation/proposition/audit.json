@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty face follows by downward closure from any singleton. Isolated vertices and disconnected complexes are permitted, and faces of every possible size up to 23 can occur.",
+      "clause": "complex-and-cardinality",
+      "conclusion": "Relabel the actual vertices of any source complex bijectively by Fin 23. Conversely these fields give a finite complex with exactly 23 actual vertices.",
+      "definitions": "A face is a finite subset of Fin 23. A downward-closed set of such subsets is precisely an abstract simplicial complex on the labels that occur as singleton faces.",
+      "dependencies": "The finite set of possible faces and bijective relabelling supply the mathematical correspondence. The concrete Lean types and definitions use Mathlib.",
+      "hypotheses": "The only structural requirements here are closure under taking subsets and occurrence of each of the 23 singleton faces. The finite ambient set ensures finiteness of the complex.",
+      "nonvacuity": "For example the complex consisting of the empty face and every singleton meets the structural fields. A further nonzero cup pairing is indispensable to satisfy the full target.",
+      "quantifiers": "The target existentially quantifies one complex K with vertex labels in Fin 23. Every one of those labels must occur.",
+      "scope_and_credit": "The source theorem at lines 16–18 treats general finite simplicial complexes and line 69 asks for a 23-vertex detector. Credit for the question belongs to Trureturing contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex is still counted by its singleton. There is no requirement that all edges or triangles occur.",
+      "clause": "actual-vertices",
+      "conclusion": "Since Fin 23 has cardinality 23, the number of singleton faces and therefore the actual vertex count is exactly 23.",
+      "definitions": "A vertex of an abstract complex is an element whose singleton is a face. All faces are subsets of Fin 23, so there can be no other actual vertices.",
+      "dependencies": "This correspondence uses the cardinality of Fin 23 and the injectivity of the singleton map, independent of any vertex lower-bound proof.",
+      "hypotheses": "Each of the 23 singleton sets is required to lie in K.faces. This excludes unused labels in a smaller complex represented on a larger ambient set.",
+      "nonvacuity": "The allVertices field has witnesses such as the full simplex and the complex of isolated vertices. The cup and cycle conditions remain substantive.",
+      "quantifiers": "The allVertices field universally quantifies each v : Fin 23, while the outer target existentially chooses the complex.",
+      "scope_and_credit": "The convention matches the frozen definitions and assumptions and preserves the endpoint explicitly posed in the Trureturing archive at line 69.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A complex may lack some triangles or edges. The cocycle test on actual triangles is exactly the simplicial coboundary condition in that case, including when it is vacuous.",
+      "clause": "rational-degree-one-classes",
+      "conclusion": "Every rational degree-one cohomology class has a cocycle representative and every family satisfying this formula represents four classes. The nonzero product criterion then tests those classes.",
+      "definitions": "With the natural order on Fin 23, a simplicial 1-cochain assigns a rational value to every increasing edge. Its coboundary on u<v<w is edge v w - edge u w + edge u v.",
+      "dependencies": "The correspondence uses ordinary rational simplicial cochains and the quotient of cocycles by coboundaries. Any edge cochain extends to the displayed total function by arbitrary values off the increasing faces.",
+      "hypotheses": "The alternating coboundary must vanish on every actual triangular face. Values on nonedges and unordered pairs can be chosen freely since they do not enter any relevant evaluation.",
+      "nonvacuity": "Zero or exact cocycles meet closure but give zero cup class. They cannot create a nonzero pairing with a cycle, so the existential choice cannot satisfy the target trivially.",
+      "quantifiers": "The target existentially chooses edge : Fin 4 → Vertex → Vertex → ℚ, and requires the cocycle condition for every i : Fin 4 and all increasing triples of vertices in a face.",
+      "scope_and_credit": "The source line 18 specifies four rational degree-one classes. The ordered cochain representation is a formalization choice preserving that source condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is applied only to supported increasing 4-simplices. If no 4-simplex exists the total evaluation is zero, as required by vanishing degree-four cohomology.",
+      "clause": "ordinary-cup-product",
+      "conclusion": "The resulting rational 4-cochain represents the ordinary cohomology cup product a1 cup a2 cup a3 cup a4 in degree four. The graded Leibniz identity makes it a cocycle.",
+      "definitions": "The iterated Alexander–Whitney cup product of degree-one cochains evaluates at an increasing simplex as the product of the four consecutive oriented edge values in their prescribed order.",
+      "dependencies": "The ordinary ordered simplicial cup product and its graded coboundary identity give the written correspondence, including independence of cohomology representatives on cycles.",
+      "hypotheses": "All four input cochains are rational cocycles. For every simplex admitted into the chain, StrictMono s and face membership ensure that its consecutive edges belong to K.",
+      "nonvacuity": "An arbitrary rational 4-cochain value on a single simplex is not sufficient for the target. The separate boundary equation and nonzero evaluation require a genuine detecting cycle.",
+      "quantifiers": "Four existential cochains are indexed by Fin 4. The displayed product formula applies to an oriented increasing 4-simplex s with five vertices.",
+      "scope_and_credit": "Line 18 of the fixed archive uses the usual cup product of the four rational degree-one classes. No restriction to the full torus cohomology ring enters this formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tetrahedra that never occur as deleted faces have coefficient zero automatically, including non-increasing functions. Empty support, all coefficients zero, and complexes below dimension four force the final sum to vanish. In higher dimensions cup cocycles also vanish on 4-boundaries.",
+      "clause": "nonzero-degree-four-class",
+      "conclusion": "The final finite sum is the pairing of the cup cocycle with a rational 4-cycle and is required to be nonzero. A coboundary annihilates cycles. Conversely a cocycle vanishing on ker ∂4 factors through im ∂4, and its linear functional extends to C3 over ℚ, making it a coboundary. Thus the nonzero pairing is equivalent to a nonzero class.",
+      "definitions": "Fin 5 indexes the five vertices of an oriented 4-simplex and Fin 4 those of a tetrahedron. StrictMono chooses the increasing orientation. Deletion by i.succAbove and the sign (-1)^i compute its boundary coefficient.",
+      "dependencies": "Finite simplicial chain groups over the field ℚ, the boundary formula, and the Alexander–Whitney cocycle identity justify the equivalence in both directions. The equivalence has been checked mathematically here and pinned Lean elaboration remains for the service.",
+      "hypotheses": "Each supported 4-simplex is increasing and its image belongs to K.faces. Every boundary coefficient vanishes. All four cochains satisfy the triangle cocycle equations.",
+      "nonvacuity": "A detecting cohomology class yields a cycle with nonzero evaluation by the linear algebra argument. Conversely an arbitrary chain with nonzero sum cannot witness the proposition unless its entire boundary vanishes.",
+      "quantifiers": "K, the four edge cochains, the finite set of 4-simplices, and their rational coefficients are existentially chosen. The constraints quantify every supported simplex and every possible oriented tetrahedron.",
+      "scope_and_credit": "The outer existence proposition P is the precise yes direction of the open question at lines 67–69 and 92. A proof of ¬P answers the nonexistence direction. The known 23-vertex lower bound is prior context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions below four cannot give nonzero evaluation. In dimensions above four, the cup of four cocycles annihilates boundaries of 5-chains, so allowing them preserves the ordinary cohomology condition.",
+      "clause": "unrestricted-dimension",
+      "conclusion": "A complex of any dimension with a nonzero cup product is included, because cohomology detects a class by pairing it with a cycle even when higher-dimensional simplices exist.",
+      "definitions": "The face family contains subsets of every possible cardinality up to 23. Degree-one cochains, degree-four cup products, and their detecting cycles are defined in every such complex.",
+      "dependencies": "This uses finite-dimensional rational chain and cochain duality and the cocycle property in degree four, including the coboundary to degree five when that degree exists.",
+      "hypotheses": "Only membership and downward closure are imposed on faces. The 4-chain witness imposes a nonzero degree-four class, as required by the requested existence condition.",
+      "nonvacuity": "The nonzero evaluation rules out the simplex and other complexes with trivial degree-four cohomology even though their face families meet the structural requirements.",
+      "quantifiers": "The existential complex ranges over all downward-closed families of finite subsets of Fin 23 containing every singleton. No variable fixes the dimension to four.",
+      "scope_and_credit": "The archive explicitly distinguishes general finite complexes at line 16 from the full four-torus ring question. Lee–Lim–Nevo Conjecture 4.1 and the manifold minimality problem have their own coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55ad7a488aca2fe71bbd8e90158512c6e7825c5f8a05f7a16d700df5fef0c654",
+  "repository": "lean4human/L4H-20261210-182247-674C-TrureturingFourfoldCup23",
+  "reviewer_operation": "site-review-3DEiPNWtzgrJ_RWF8i23KHfxP1TbaxBl5NDorGOk7cU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README asks the same existential endpoint as the fixed archive at lines 67–69 and 92, with the definition and lower bound at lines 16–18. All actual vertex, coefficient, class-degree, product, and dimension conditions are covered by the six anchored clauses. Over the field of rational numbers the nonzero cup class is equivalent to a nonzero evaluation on a 4-cycle by the factor-through-boundary and extension argument. The second paragraph of the README defines the minimum m(4) and states conditional consequences of deciding the endpoint using the prior 23-vertex lower bound. The finite minimum exists by the cited 31-vertex torus construction. These conditional consequences explain the mathematical significance of the single existence proposition. The two languages express the same question and assumptions. The general torus ring and manifold questions in the related paper have distinct hypotheses and remain separately registered.",
+  "source_digest": "3665510b2ed288282c2d9376073aa455bc64d55536b7e0fc85583d971cb03f34",
+  "target_id": "proposition"
+}
